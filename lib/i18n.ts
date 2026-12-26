@@ -4,6 +4,11 @@ export type Locale = 'zh-HK' | 'en'
 
 const zhHK = {
   back: '返回 {brand}',
+  loading: '正在準備課堂材料…',
+  needsJs: '請啟用 JavaScript，再重新載入。',
+  loadFailed: '課堂材料未能載入。請檢查連線或重新由入口網站開啟。',
+  retry: '重新載入',
+  starter: '這是開發範本。請先完成實際活動及測試，再加入課堂目錄。',
   credit: 'AI 額度 剩 {percent}%',
   source: '在 GitHub 查看原始碼',
   newTab: '（在新分頁開啟）',
@@ -30,6 +35,11 @@ export type Key = keyof typeof zhHK
 
 const en: Record<Key, string> = {
   back: 'Back to {brand}',
+  loading: 'Preparing the activity…',
+  needsJs: 'Enable JavaScript and reload the page.',
+  loadFailed: 'Could not load the activity. Check the connection or reopen it from the portal.',
+  retry: 'Reload',
+  starter: 'Development starter. Complete and test the activity before adding it to a class catalogue.',
   credit: 'AI credit {percent}% left',
   source: 'View the source on GitHub',
   newTab: ' (opens in a new tab)',
@@ -66,4 +76,939 @@ export function localeFrom(acceptLanguage: string | null): Locale {
 /** The text for `key` in `locale`, with `{name}` placeholders filled from `values`. */
 export function t(locale: Locale, key: Key, values: Record<string, string> = {}): string {
   return messages[locale][key].replace(/\{(\w+)\}/g, (m, name: string) => values[name] ?? m)
+}
+
+// Classroom interface. Question data is in the activity folder.
+export const classroomTexts: Record<string,Record<Locale,string>> = {
+  "k66e559ab12b0": {
+    "zh-HK": "關閉",
+    "en": "Close"
+  },
+  "kdbf2f1a0fb32": {
+    "zh-HK": "已建立工作檔，可在本作品重新開啟。",
+    "en": "Open the saved file here to resume."
+  },
+  "k5902114c52bf": {
+    "zh-HK": "載入工作檔",
+    "en": "Open project"
+  },
+  "k636f4f38bd61": {
+    "zh-HK": "載入後會取代目前的進度。如要保留，請先下載原有工作檔。",
+    "en": "Opening this file replaces this session. Save your current work first if you want to keep it."
+  },
+  "k97dd8d6de73f": {
+    "zh-HK": "先儲存",
+    "en": "Save first"
+  },
+  "k1800e4dbf3b7": {
+    "zh-HK": "取消",
+    "en": "Cancel"
+  },
+  "k454e67ce328c": {
+    "zh-HK": "載入",
+    "en": "Open"
+  },
+  "k4caa36f5d05c": {
+    "zh-HK": "已載入工作檔。",
+    "en": "Project opened."
+  },
+  "kdf10c5d6c7b4": {
+    "zh-HK": "這份檔案不適用。請選擇本作品匯出的工作檔。",
+    "en": "Choose a valid file previously saved from this activity."
+  },
+  "kc65c933569a5": {
+    "zh-HK": "作品與顯示",
+    "en": "Work and display"
+  },
+  "k559de1991d13": {
+    "zh-HK": "匯出圖卡",
+    "en": "Export a card"
+  },
+  "k89fa1b6c7de2": {
+    "zh-HK": "下載工作檔",
+    "en": "Save project"
+  },
+  "kade0b2af36a6": {
+    "zh-HK": "開啟工作檔",
+    "en": "Open project"
+  },
+  "k9901af49ec96": {
+    "zh-HK": "教師手記與資料來源",
+    "en": "Teaching notes and sources"
+  },
+  "k8ab674115cc3": {
+    "zh-HK": "退出全螢幕",
+    "en": "Exit full screen"
+  },
+  "kf46fc0c3957d": {
+    "zh-HK": "全螢幕",
+    "en": "Full screen"
+  },
+  "kf5acf9a9eed1": {
+    "zh-HK": "重新開始",
+    "en": "Start over"
+  },
+  "ka09f973fdea4": {
+    "zh-HK": "活動內容只在這一頁處理。離開前請另存工作檔，在共用裝置上使用後請關閉分頁。",
+    "en": "All activity data stays on this page. Save before leaving. Close the tab on a shared device."
+  },
+  "k8f3710caaef7": {
+    "zh-HK": "教師手記",
+    "en": "Teaching notes"
+  },
+  "k1017c63cd0b2": {
+    "zh-HK": "資料來源",
+    "en": "References"
+  },
+  "kfede16efe167": {
+    "zh-HK": "作品圖卡",
+    "en": "Your card"
+  },
+  "k46f9544fda95": {
+    "zh-HK": "下載圖卡",
+    "en": "Save PNG"
+  },
+  "k62ad7f590e2b": {
+    "zh-HK": "列印",
+    "en": "Print"
+  },
+  "k52e42641d4e4": {
+    "zh-HK": "分享",
+    "en": "Share"
+  },
+  "k1ab23415058a": {
+    "zh-HK": "工作檔",
+    "en": "Project"
+  },
+  "kf380772ecfb4": {
+    "zh-HK": "分享前請核對畫面及文字，避免包含個人資料。",
+    "en": "Check the picture and text for personal details before sharing."
+  },
+  "kab10523f10ed": {
+    "zh-HK": "可先下載，再傳送圖卡。",
+    "en": "Download the card to share it."
+  },
+  "kfd22e67bd4fb": {
+    "zh-HK": "暫時未能匯出，請再試一次。",
+    "en": "Could not export. Please try again."
+  },
+  "kef8921a9b938": {
+    "zh-HK": "教師手記",
+    "en": "Notes"
+  },
+  "kabe77e262114": {
+    "zh-HK": "活動",
+    "en": "Activities"
+  },
+  "k003afa5c8d12": {
+    "zh-HK": "匯出",
+    "en": "Export"
+  },
+  "kdc927c5c41c8": {
+    "zh-HK": "更多選項",
+    "en": "More"
+  },
+  "k8955ba2df942": {
+    "zh-HK": "此裝置未能切換全螢幕。",
+    "en": "Full screen is unavailable."
+  },
+  "ke9a6c94317f8": {
+    "zh-HK": "重新開始？",
+    "en": "Start over?"
+  },
+  "kfe2b2612ed6d": {
+    "zh-HK": "這次活動的紀錄將會清除。",
+    "en": "This clears the current activity."
+  },
+  "kf0bcefc0174a": {
+    "zh-HK": "請選擇 16 MB 以內的 PNG、JPEG 或 WebP 圖片。",
+    "en": "Choose a PNG, JPEG or WebP under 16 MB."
+  },
+  "k5fd23ae3cbb7": {
+    "zh-HK": "文字已複製。",
+    "en": "Copied."
+  },
+  "kd6a93761428f": {
+    "zh-HK": "複製文字",
+    "en": "Copy text"
+  },
+  "k46b85989763b": {
+    "zh-HK": "請選取文字並使用裝置的複製功能。",
+    "en": "Select the text and copy on your device."
+  },
+  "ke581eed0a538": {
+    "zh-HK": "聲音未能播放。請檢查裝置的格式支援和播放權限。",
+    "en": "Playback unavailable. Check the format and permission."
+  },
+  "ke5227a4356f0": {
+    "zh-HK": "請按編號朗讀，或為四欄加入錄音。",
+    "en": "Read in order, or attach audio to each field."
+  },
+  "k003110b90649": {
+    "zh-HK": "試聽英文通告",
+    "en": "Listen in English"
+  },
+  "k5038d02e6f28": {
+    "zh-HK": "試聽中文通告",
+    "en": "Listen in Chinese"
+  },
+  "kc2cc93e246cb": {
+    "zh-HK": "聽一遍，找出集合地點。",
+    "en": "Can you catch the meeting point?"
+  },
+  "k44d63313c333": {
+    "zh-HK": "停止",
+    "en": "Stop"
+  },
+  "k030a1366c75c": {
+    "zh-HK": "記得在哪裏集合嗎？請在圖中指出。",
+    "en": "Where will you meet? Find it on the poster."
+  },
+  "k5d870793c5af": {
+    "zh-HK": "通告原圖，請由文字欄閱讀相同資料。",
+    "en": "Poster. Corresponding information is in the text fields."
+  },
+  "k5a4fe1b313c2": {
+    "zh-HK": "可貼入文字，或重新選擇原圖。",
+    "en": "Paste text or reattach your image."
+  },
+  "k3cc040683516": {
+    "zh-HK": "原圖不會隨工作檔儲存。",
+    "en": "Projects do not store images."
+  },
+  "kd6f917a34e7c": {
+    "zh-HK": "更換原圖",
+    "en": "Change image"
+  },
+  "kbd15f25f107e": {
+    "zh-HK": "完成圈選",
+    "en": "Finish"
+  },
+  "kad29d88475dc": {
+    "zh-HK": "圈選範圍",
+    "en": "Mark area"
+  },
+  "ka84ba4a89505": {
+    "zh-HK": "空白通告",
+    "en": "New"
+  },
+  "k3a4930ef7be3": {
+    "zh-HK": "請在原圖拖出方框。亦可在文字區直接編輯。",
+    "en": "Drag to draw a region. You can also edit the text directly."
+  },
+  "k4f3ded485374": {
+    "zh-HK": "上載前，請先遮蓋姓名、校徽及個人資料。",
+    "en": "Cover names, school badges and personal details before choosing a photo."
+  },
+  "kf440e074e72d": {
+    "zh-HK": "核對身分",
+    "en": "Reviewed by"
+  },
+  "k27e8b2b951ba": {
+    "zh-HK": "撤銷核對",
+    "en": "Unmark"
+  },
+  "k0403be186892": {
+    "zh-HK": "核對本欄",
+    "en": "Confirm field"
+  },
+  "kda16bdcaa8e1": {
+    "zh-HK": "已核對",
+    "en": "Checked"
+  },
+  "kb4f6938d037e": {
+    "zh-HK": "請與原圖核對，留意日期、時間和地點。",
+    "en": "Check the date, time and place against the original."
+  },
+  "kc057b44dc839": {
+    "zh-HK": "下一欄",
+    "en": "Next"
+  },
+  "k31b691360901": {
+    "zh-HK": "只聽一次，能準時到達嗎？",
+    "en": "Can you get there after hearing it once?"
+  },
+  "kfa4d999c3d66": {
+    "zh-HK": "編輯語言",
+    "en": "Edit in"
+  },
+  "k0ed5b733090d": {
+    "zh-HK": "活動名稱",
+    "en": "Activity name"
+  },
+  "k571748a08e4a": {
+    "zh-HK": "在此輸入標題",
+    "en": "Add a title"
+  },
+  "kc6225490daba": {
+    "zh-HK": "返回通告原圖",
+    "en": "See full poster"
+  },
+  "k7e8185e9b44a": {
+    "zh-HK": "可直接改寫",
+    "en": "Edit the wording"
+  },
+  "k13596bd208b2": {
+    "zh-HK": "請輸入或貼上資料",
+    "en": "Type or paste the details"
+  },
+  "k98e9e1ee9977": {
+    "zh-HK": "試聽",
+    "en": "Play"
+  },
+  "kf29948af436a": {
+    "zh-HK": "錄音",
+    "en": "Record"
+  },
+  "kf9b52b662d96": {
+    "zh-HK": "選擇錄音檔",
+    "en": "Attach recording"
+  },
+  "k825b74b55f57": {
+    "zh-HK": "本機錄音",
+    "en": "Local clip"
+  },
+  "kb52a22e95761": {
+    "zh-HK": "內置英文示例",
+    "en": "English sample"
+  },
+  "k89b1a5edc9ab": {
+    "zh-HK": "可由同伴朗讀",
+    "en": "Read together"
+  },
+  "k6d457ed7464d": {
+    "zh-HK": "錄音只供本機試聽。改寫本欄或離開後，錄音即會清除。",
+    "en": "Audio stays on this device until you edit the field or leave."
+  },
+  "k98267c049753": {
+    "zh-HK": "調整次序及遮屏試聽",
+    "en": "Reorder and listen without looking"
+  },
+  "ka7a924e50220": {
+    "zh-HK": "上移",
+    "en": "up"
+  },
+  "k4bb51708d2b0": {
+    "zh-HK": "下移",
+    "en": "down"
+  },
+  "k2afdeafd5aa6": {
+    "zh-HK": "先說哪一項？",
+    "en": "Which detail comes first?"
+  },
+  "k516e8abdbfce": {
+    "zh-HK": "拖動或使用箭嘴排序，網頁和純文字會跟隨此順序。",
+    "en": "Drag or use the arrows. The exported reading order will match."
+  },
+  "kfc409b90e873": {
+    "zh-HK": "遮屏測試",
+    "en": "LISTEN ONCE"
+  },
+  "k696273a82546": {
+    "zh-HK": "交給另一位同學試聽",
+    "en": "Invite a listener"
+  },
+  "k8bb6e98241b9": {
+    "zh-HK": "由同伴依照左方次序朗讀",
+    "en": "Ask a partner to read the sequence"
+  },
+  "keb29a958495e": {
+    "zh-HK": "播放一次後，請對方說出日期、地點、物品及行動。",
+    "en": "Play once and recall the date, location, items and action."
+  },
+  "k49b2ed00d515": {
+    "zh-HK": "可在各欄加入自己的錄音，或使用讀屏器閱讀有序文字。切至 English 可試聽示例。",
+    "en": "Record each field, use a screen reader or choose English to try the sample."
+  },
+  "kfd197378bbed": {
+    "zh-HK": "遮屏播放",
+    "en": "Listen once"
+  },
+  "kfe89fe04bcf6": {
+    "zh-HK": "同伴朗讀",
+    "en": "Read together"
+  },
+  "k6ff8b12edd93": {
+    "zh-HK": "讀屏文字",
+    "en": "Accessible text"
+  },
+  "kd24a51d7e543": {
+    "zh-HK": "請先填寫四欄。",
+    "en": "Complete all four fields first."
+  },
+  "k0e546fed8be2": {
+    "zh-HK": "請聆聽一次",
+    "en": "Listen once"
+  },
+  "k1a9878475263": {
+    "zh-HK": "開始回想",
+    "en": "Recall"
+  },
+  "kdcf14499b648": {
+    "zh-HK": "返回排序",
+    "en": "Back to order"
+  },
+  "k0e874315d420": {
+    "zh-HK": "你記得哪些資料？",
+    "en": "What do you remember?"
+  },
+  "kf7223f692555": {
+    "zh-HK": "請用關鍵詞記下聽到的資料。由同伴核對，不會自動評分或保存。",
+    "en": "Use keywords. A partner reviews these notes, which are never saved or scored."
+  },
+  "kf70cfe1ca167": {
+    "zh-HK": "修訂",
+    "en": "Revise"
+  },
+  "kb8e3651771e7": {
+    "zh-HK": "揭示原文",
+    "en": "Reveal notice"
+  },
+  "ke193da50339f": {
+    "zh-HK": "查看輸出",
+    "en": "Preview"
+  },
+  "ke0d448a5880e": {
+    "zh-HK": "再試",
+    "en": "Again"
+  },
+  "k59ac8314a328": {
+    "zh-HK": "傳送前，逐項核對",
+    "en": "Review before sharing"
+  },
+  "ka50c68fb5831": {
+    "zh-HK": "目前語言",
+    "en": "One language"
+  },
+  "kd74cac298316": {
+    "zh-HK": "中英雙語",
+    "en": "Both"
+  },
+  "kfa1117de86cb": {
+    "zh-HK": "填寫標題",
+    "en": "Add title"
+  },
+  "k86cffe15f50b": {
+    "zh-HK": "可匯出所選語言的文字及網頁。原圖、核對身分和錄音均不會附上。",
+    "en": "Export includes text only. The image, review roles and audio are omitted."
+  },
+  "k67483d48d9cd": {
+    "zh-HK": "請先完成標題並逐項核對。核對紀錄只代表自行確認。",
+    "en": "Add a title and confirm every field. These are self-declared checks."
+  },
+  "kfff8e74596fb": {
+    "zh-HK": "下載網頁",
+    "en": "Save HTML"
+  },
+  "ke210b05f876a": {
+    "zh-HK": "純文字",
+    "en": "Text"
+  },
+  "k20f1b0212e0f": {
+    "zh-HK": "複製",
+    "en": "Copy"
+  },
+  "k31c805417ba9": {
+    "zh-HK": "請聆聽",
+    "en": "Listen"
+  },
+  "k77021b0603c5": {
+    "zh-HK": "此裝置未提供錄音功能",
+    "en": "Recording unavailable"
+  },
+  "k984279abd8a1": {
+    "zh-HK": "可使用裝置的錄音機後選擇音檔，或由同伴讀出文字。",
+    "en": "Choose an existing recording or read together."
+  },
+  "kfeab49e31c08": {
+    "zh-HK": "錄製這一欄",
+    "en": "Record this field"
+  },
+  "k2a73e2d4084d": {
+    "zh-HK": "經同意後才開始。最長 45 秒。離開本頁時將會清除。",
+    "en": "Record only with consent. Up to 45 seconds. Cleared when you leave."
+  },
+  "kc824cb53f945": {
+    "zh-HK": "開始錄音",
+    "en": "Start"
+  },
+  "kd49b5ef78c75": {
+    "zh-HK": "停止並試用",
+    "en": "Stop and keep"
+  },
+  "ka962c949e882": {
+    "zh-HK": "未能錄音，請選擇錄音檔。",
+    "en": "Please choose an audio file."
+  },
+  "kefbdc78bc2e5": {
+    "zh-HK": "可由同伴朗讀",
+    "en": "A partner can read"
+  },
+  "k5961c25af757": {
+    "zh-HK": "套用已去名的圖片",
+    "en": "Use the redacted image"
+  },
+  "k49eaf8bb29b5": {
+    "zh-HK": "可保留輸入的文字或從空白通告開始。核對狀態將會重設。",
+    "en": "Keep the text or start from blank. Reviews will be reset."
+  },
+  "k55d9b611b5c9": {
+    "zh-HK": "保留文字和原有區域",
+    "en": "Keep text and regions"
+  },
+  "kb9008c142217": {
+    "zh-HK": "重新編寫",
+    "en": "Start blank"
+  },
+  "k9fab20222835": {
+    "zh-HK": "請選擇裝置能播放的錄音，最長 90 秒，最大 12 MB。",
+    "en": "Use a supported recording up to 90 seconds and 12 MB."
+  },
+  "k0a53efc02fc5": {
+    "zh-HK": "請拖出較大的範圍。",
+    "en": "Draw a larger box."
+  },
+  "kfc10f00d9515": {
+    "zh-HK": "重新編寫通告？",
+    "en": "Clear the notice?"
+  },
+  "kfa09ac876d59": {
+    "zh-HK": "現有文字及錄音將會清除。",
+    "en": "This clears text and recordings."
+  },
+  "k39f665995d3f": {
+    "zh-HK": "開始",
+    "en": "Start"
+  },
+  "ke5fd31621eea": {
+    "zh-HK": "閱讀文字",
+    "en": "Reading"
+  },
+  "k827cbd5220fe": {
+    "zh-HK": "請由同伴朗讀一次",
+    "en": "Read aloud to your partner"
+  },
+  "k6d43d365c86d": {
+    "zh-HK": "遮住原文，交給聆聽者",
+    "en": "Hide and pass to listener"
+  },
+  "k3989af68af2b": {
+    "zh-HK": "通告",
+    "en": "Notice"
+  },
+  "k3ffd36de1079": {
+    "zh-HK": "已逐欄核對",
+    "en": "Fields reviewed"
+  },
+  "kff2a026ac760": {
+    "zh-HK": "草稿 · 待核對",
+    "en": "Draft · pending checks"
+  },
+  "kb13e54698187": {
+    "zh-HK": "請附上文字版本，讓讀屏器使用者也可閱讀。",
+    "en": "Include the text version for screen-reader users."
+  },
+  "k89c48ecec524": {
+    "zh-HK": "製作者負責核對原稿，另一位同伴只聽一次。若對方仍要追問集合地點，先改寫通告，再試一次。",
+    "en": "One editor and one listener. If the listener still needs to ask where to meet, revise and repeat."
+  },
+  "k0841ba80c453": {
+    "zh-HK": "對照",
+    "en": "Match"
+  },
+  "k0d3297bdb67c": {
+    "zh-HK": "可用內置示例。自備圖片須先去除個人資料。用方框對應四個欄位，輸入或貼上原文。中英文須各自核對。",
+    "en": "Redact personal information first. Link four areas to text and review each language separately."
+  },
+  "kd460fff5b344": {
+    "zh-HK": "試聽",
+    "en": "Listen"
+  },
+  "k97e24613d99f": {
+    "zh-HK": "調整閱讀次序。以內置英語示例、自己的錄音、同伴朗讀或裝置讀屏器試聽。重寫資料要重錄該欄。",
+    "en": "Reorder the notice. Use the English sample, local clips, a partner or a screen reader. Record changed fields again."
+  },
+  "k05f8914f86d5": {
+    "zh-HK": "輸出",
+    "en": "Deliver"
+  },
+  "kcf58d9cb1276": {
+    "zh-HK": "核對每欄後下載網頁或文字。圖卡只供輔助。工作檔不含原圖、錄音或聆聽者的筆記。",
+    "en": "Confirm each field before export. Images are supplementary. Projects omit source images, recordings and listener notes."
+  },
+  "ke2080fb3a433": {
+    "zh-HK": "本工具不自動辨識文字或翻譯。核對角色由使用者選擇，並非認證簽署或無障礙合規證明。正式發送前請由校方及實際讀屏器使用者測試。",
+    "en": "Manual transcription and translation. Roles are self-reported. Test with actual readers and your school before distribution."
+  },
+  "k1d6ff11cc1f7": {
+    "zh-HK": "通告屬虛構。示例英文語音由 OpenAI Sound 生成。",
+    "en": "Fictional notice. English sample generated with OpenAI Sound."
+  },
+  "kbc3998bd0c77": {
+    "zh-HK": "核對原稿",
+    "en": "Edit"
+  },
+  "kfb8fb3792616": {
+    "zh-HK": "排序試聽",
+    "en": "Listen"
+  }
+}
+
+// The two languages of the shared desk and the authored task prompts.
+export const dd365Texts = {
+  'zh-HK': {
+    graphics: '繪圖方式',
+    flat: '另開輕量版',
+    depth: '另開立體版',
+    alternate: '從示例開始，本頁保留。立體效果視裝置的圖像處理能力而定。',
+    flatOn: '正在使用輕量繪圖。學習任務及計算方式維持不變。',
+    chapters: '章節',
+    back: '返回作品目錄',
+    about: '作品資料',
+    native: '顯示原有工具列',
+    nativeOff: '收起原有工具列',
+    home: '活動',
+    common: '課堂工具',
+    actions: '學科操作',
+    undo: '復原',
+    redo: '重做',
+    restart: '另開一次活動',
+    retry: '重新開始',
+    retryBody: '另開一頁由示例開始，本頁的進度會保留至關閉為止。',
+    fresh: '開啟新分頁',
+    cancel: '取消',
+    disabled: '目前沒有可以復原的步驟。',
+    original: '原有工具',
+    files: '檔案',
+    desk: '教學',
+    close: '關閉',
+    return: '返回活動',
+    done: '完成',
+    lang: '切換課堂工具語言至英文',
+    language: 'EN',
+    frameOnly: '課堂工具已切換為繁體中文，原有教材保留原文。',
+    fullLang: '已切換至繁體中文。',
+    room: '教師桌',
+    plan: '備課',
+    send: '派題',
+    review: '看回應',
+    team1: '個人',
+    team2: '二人一組',
+    team3: '小組',
+    length: '課堂時間',
+    minutes: '分鐘',
+    timed: '建議時間',
+    step0: '想一想',
+    step1: '動手做',
+    step2: '說明發現',
+    step: '步驟',
+    next: '下一步',
+    prev: '上一步',
+    board: '投影題目',
+    boardNow: '在本頁投影',
+    second: '另開投影視窗',
+    otherWindow: '投影視窗已開啟。請只分享題目視窗。',
+    focus: '顯示投影視窗',
+    end: '結束投影',
+    hide: '遮蓋題目',
+    reveal: '顯示題目',
+    covered: '已暫停投影',
+    free: '請看老師示範',
+    start: '開始計時',
+    pause: '暫停計時',
+    clearTime: '重新計時',
+    timeEnd: '時間到',
+    pen: '畫筆',
+    rubber: '清除筆畫',
+    hideToolbar: '隱藏工具列',
+    view: '檢視',
+    question: '本節問題',
+    penHint: '在題目上畫線，或點選起點和終點。切換步驟後可返回查看。',
+    presentHint: '投影只顯示預設題目和課堂筆畫。請在返回教學頁前停止分享螢幕。',
+    blocked: '視窗未能開啟。請選「在本頁投影」。',
+    onPage: '結束後返回本頁活動。',
+    showWork: '示範目前作品',
+    showWorkHint: '這會顯示作品現有內容。請先檢查姓名、相片和答案。',
+    nativeGuide: '原有教學指引',
+    more: '教學提示與資料',
+    expected: '學習成果',
+    check: '課前留意',
+    choose: '選擇開場步驟',
+    handout: '下載任務紙',
+    print: '列印或另存 PDF',
+    assignBody: '學生開啟後會看見所選步驟，然後進入相同的活動示例。',
+    link: '複製題目連結',
+    qr: '學生題目二維碼',
+    noLink: '這個版本只在本機使用。請投影題目或下載任務紙交給學生。',
+    noState: '連結只包含預設步驟，不會傳送目前作品、姓名或答案。學生仍須有權使用學校入口。',
+    copied: '已複製題目連結。',
+    selectLink: '請複製已選取的網址。',
+    openTask: '開始活動',
+    safety: '不含作答資料',
+    taskHint: '活動後，在「檔案」開啟「學習卡」，寫下自己的發現。',
+    filesTitle: '作品與學習卡',
+    work: '目前作品',
+    continue: '繼續編輯',
+    save: '下載工作檔',
+    open: '開啟工作檔',
+    solo: '課堂紀錄',
+    card: '學習卡',
+    cardHint: '寫下觀察，下載後交給老師。',
+    fileHint: '工作檔和學習卡用途不同。離開前請另存所需檔案。',
+    noFile: '目前畫面可另存學習卡。',
+    tip: '只保留在這個分頁，不會自動交給老師。',
+    safe: '毋須填寫姓名。請避免寫入個人資料。',
+    a0: '我的想法',
+    a1: '我做了甚麼',
+    a2: '我的證據',
+    ph0: '我原先認為……',
+    ph1: '我改動了……',
+    ph2: '我觀察到……因此……',
+    openCard: '開啟學習卡',
+    downloadCard: '下載學習卡',
+    printCard: '列印學習卡',
+    workCard: '交給老師的檔案為 .dd365card。原有作品請另存工作檔。',
+    nothing: '請先寫下一項觀察。',
+    wrong: '這份學習卡不適用。請核對作品編號、活動和檔案內容。',
+    replace: '用檔案取代現有學習卡？',
+    replaceHint: '目前這張學習卡的內容將會被取代，課堂作品維持不變。',
+    confirm: '確認取代',
+    ready: '已建立下載，請檢查下載資料夾。',
+    opened: '已開啟本作品的學習卡。',
+    reviewTitle: '比較同一題的回應',
+    collect: '開啟學生學習卡',
+    moreCards: '加入學習卡',
+    how: '請學生從「檔案」下載學習卡，經學校原有渠道交回。可一次選取多份檔案，在本機並排閱讀。',
+    accepts: '只讀取本活動的 .dd365card，每次課堂最多 50 份。關閉分頁後清除。',
+    loaded: '已讀取',
+    omit: '未能加入',
+    badGroup: '只接受本活動的有效學習卡。請核對檔案、大小和數量。',
+    clearGroup: '清除這批回應',
+    areYouSure: '從本頁清除全部回應？',
+    stillThere: '原來下載的檔案不會刪除。',
+    clear: '清除',
+    blank: '未填寫',
+    side: '選兩份並排閱讀',
+    response: '學習卡',
+    prevCard: '上一份',
+    nextCard: '下一份',
+    error: '這個操作暫時未能使用，請查看原有工具。',
+    challenge: '課堂任務紙',
+    demo: '放大示範',
+    stop: '停止',
+    status: '投影中',
+    notice: '資料只在本機處理',
+    guide: '操作說明',
+    shortcuts: '投影時可用左右鍵轉頁、空白鍵計時、P 鍵畫線、Esc 鍵離開。',
+    fileClass: '下載及分享',
+    report: '學習卡摘要',
+    take: '用此步驟開始',
+    join: '學生預覽',
+    manual: '返回教師桌',
+    nativeTip: '學科工具可在原有工作區使用。',
+    mode: '顯示選項',
+    tag: '課堂',
+  },
+  en: {
+    graphics: 'Rendering',
+    flat: 'Open a lighter view',
+    depth: 'Open the 3D view',
+    alternate: 'The example opens in a new tab. The current tab stays open. 3D depends on device support.',
+    flatOn: 'The lighter view keeps the same task and calculations.',
+    chapters: 'Chapters',
+    back: 'Back to the collection',
+    about: 'About this activity',
+    native: 'Show original toolbar',
+    nativeOff: 'Hide original toolbar',
+    home: 'Activity',
+    common: 'Class tools',
+    actions: 'Activity controls',
+    undo: 'Undo',
+    redo: 'Redo',
+    restart: 'Open a fresh activity',
+    retry: 'Start over',
+    retryBody: 'A fresh example will open in a new tab. Work in this tab stays here until you close it.',
+    fresh: 'Open in a new tab',
+    cancel: 'Cancel',
+    disabled: 'There is nothing to undo yet.',
+    original: 'Original tools',
+    files: 'Files',
+    desk: 'Teach',
+    close: 'Close',
+    return: 'Back to activity',
+    done: 'Done',
+    lang: 'Switch class tools to Traditional Chinese',
+    language: '繁',
+    frameOnly: 'Class tools are now in English. The lesson retains its original language.',
+    fullLang: 'Switched to English.',
+    room: 'Teacher desk',
+    plan: 'Plan',
+    send: 'Assign',
+    review: 'Review',
+    team1: 'Individual',
+    team2: 'Pairs',
+    team3: 'Groups',
+    length: 'Lesson time',
+    minutes: 'min',
+    timed: 'Suggested time',
+    step0: 'Think',
+    step1: 'Try',
+    step2: 'Explain',
+    step: 'Step',
+    next: 'Next',
+    prev: 'Back',
+    board: 'Present',
+    boardNow: 'Present here',
+    second: 'Open board window',
+    otherWindow: 'Board open. Share only the question window.',
+    focus: 'Show board window',
+    end: 'End presentation',
+    hide: 'Cover',
+    reveal: 'Reveal',
+    covered: 'Screen covered',
+    free: 'Watch the demonstration',
+    start: 'Start timer',
+    pause: 'Pause timer',
+    clearTime: 'Restart timer',
+    timeEnd: 'Time is up',
+    pen: 'Pen',
+    rubber: 'Clear marks',
+    hideToolbar: 'Hide tools',
+    view: 'View',
+    question: 'Lesson question',
+    penHint: 'Draw, or tap two endpoints. Your marks stay with this step.',
+    presentHint: 'The board shows preset prompts and marks only. Stop sharing before you return to the desk.',
+    blocked: 'Window unavailable. Choose Present here.',
+    onPage: 'Return to this activity after presenting.',
+    showWork: 'Show current work',
+    showWorkHint: 'The current work will be visible. Check names, photos and answers first.',
+    nativeGuide: 'Activity guide',
+    more: 'Notes and sources',
+    expected: 'Outcome',
+    check: 'Before class',
+    choose: 'Start at',
+    handout: 'Save task sheet',
+    print: 'Print or save PDF',
+    assignBody: 'Students see the chosen prompt, then enter the same example.',
+    link: 'Copy task link',
+    qr: 'Student task QR code',
+    noLink: 'This version is local. Present the prompt or give students the task sheet.',
+    noState:
+      'Links contain a preset step only. No session, names or answers are sent. Students need access to the site.',
+    copied: 'Link copied.',
+    selectLink: 'Copy the selected address.',
+    openTask: 'Start activity',
+    safety: 'No responses included',
+    taskHint: 'After the activity, open Response card in Files to record a finding.',
+    filesTitle: 'Work and responses',
+    work: 'Current work',
+    continue: 'Keep editing',
+    save: 'Save project',
+    open: 'Open project',
+    solo: 'Class record',
+    card: 'Response card',
+    cardHint: 'Record a finding and give the file to your teacher.',
+    fileHint: 'Projects and response cards are separate. Save what you need before leaving.',
+    noFile: 'Save a response card for this activity.',
+    tip: 'Kept in this tab only. Nothing is sent automatically.',
+    safe: 'No name needed. Leave out personal details.',
+    a0: 'My prediction',
+    a1: 'What I tried',
+    a2: 'My evidence',
+    ph0: 'At first I thought…',
+    ph1: 'I changed…',
+    ph2: 'I noticed… so…',
+    openCard: 'Open response',
+    downloadCard: 'Save response',
+    printCard: 'Print response',
+    workCard: 'Give the .dd365card file to your teacher. Save the project separately.',
+    nothing: 'Add one observation first.',
+    wrong: 'This card cannot be used here. Check the activity and the file.',
+    replace: 'Replace this response with the selected file?',
+    replaceHint: 'Only the response card will be replaced. Your activity stays intact.',
+    confirm: 'Replace',
+    ready: 'Download started. Check your Downloads.',
+    opened: 'Response card opened.',
+    reviewTitle: 'Compare responses',
+    collect: 'Open student cards',
+    moreCards: 'Add cards',
+    how: 'Students save a card in Files and hand it in through your existing channel. Select several files to compare them here.',
+    accepts: 'Only .dd365card files for this activity. Up to 50 in this tab. Closing the tab clears the list.',
+    loaded: 'Loaded',
+    omit: 'Skipped',
+    badGroup: 'Check the activity, file size and the 50-card limit.',
+    clearGroup: 'Clear these cards',
+    areYouSure: 'Remove all responses from this tab?',
+    stillThere: 'Your downloaded files will be untouched.',
+    clear: 'Clear',
+    blank: 'No response',
+    side: 'Choose two to compare',
+    response: 'Response',
+    prevCard: 'Previous card',
+    nextCard: 'Next card',
+    error: 'This action is unavailable. Check the original toolbar.',
+    challenge: 'Task sheet',
+    demo: 'Enlarge activity',
+    stop: 'Stop',
+    status: 'Presenting',
+    notice: 'Processed on this device',
+    guide: 'Controls',
+    shortcuts: 'On the board, use arrows to step, Space for the timer, P to mark and Esc to exit.',
+    fileClass: 'Download and share',
+    report: 'Response summary',
+    take: 'Use this step',
+    join: 'Preview as a student',
+    manual: 'Return to desk',
+    nativeTip: 'Use subject tools on the original stage.',
+    mode: 'Display options',
+    tag: 'Class',
+  },
+}
+export const dd365Lessons = {
+  main: {
+    id: '024',
+    view: 'main',
+    slug: 'notice-studio',
+    area: 'express',
+    subject: {
+      'zh-HK': '共融溝通',
+      en: 'Accessible communication',
+    },
+    team: 2,
+    doIt: {
+      'zh-HK': '重排通告中的資料。請同伴不看畫面，只聽一遍，說出時間、地點和行動。',
+      en: 'Reorder the notice. Ask a partner to listen once without looking, then recall when, where and what to do.',
+    },
+    explain: {
+      'zh-HK': '同伴漏聽了哪一項？只改一處，換一位聽眾再測試。',
+      en: 'What did the listener miss? Change one part and test with another listener.',
+    },
+    expect: {
+      'zh-HK': '一份可供試聽和修訂的通告',
+      en: 'A notice revised after a listening test',
+    },
+    limit: {
+      'zh-HK': '錄音先徵得同意。課堂試聽不能代替讀屏使用者的測試或無障礙認證。',
+      en: 'Get permission before recording. A listening trial does not establish screen-reader accessibility.',
+    },
+    title: {
+      'zh-HK': '通告聽得明',
+      en: 'A Notice You Can Hear',
+    },
+    ask: {
+      'zh-HK': '不看海報，還能準時到達嗎？',
+      en: 'Could you turn up on time without seeing the poster?',
+    },
+    start: '',
+    dark: false,
+    accent: '#156256',
+    feature: false,
+  },
+}
+
+export const dd365Files = {
+  main_primary_1: {
+    'zh-HK': '匯出圖卡與列印',
+    en: 'Export or print a card',
+  },
 }
