@@ -1,14 +1,34 @@
 {
-  "slug": "demo",
-  "name": { "zh-HK": "示範 App", "en": "Demo app" },
-  "tagline": { "zh-HK": "輸入一段文字，AI 逐字回應", "en": "Type something and the AI answers as it writes" },
-  "description": { "zh-HK": "365 App 範本的示範頁。", "en": "The demo page of the 365 app template." },
-  "audiences": ["teacher"],
-  "subjects": ["cross"],
-  "levels": ["primary", "secondary"],
-  "usesAi": true,
+  "slug": "notice-studio",
+  "name": {
+    "zh-HK": "通告聽得明",
+    "en": "A Notice You Can Hear"
+  },
+  "tagline": {
+    "zh-HK": "不看海報，還能準時到達嗎？",
+    "en": "Could you turn up on time without seeing the poster?"
+  },
+  "description": {
+    "zh-HK": "把通告的圖文區域排成閱讀次序，讓同伴試聽和覆核，匯出中英文純文字或有標題層次的網頁。",
+    "en": "Map a poster, arrange a reading order, listen with a partner and review the notice before exporting structured HTML or text."
+  },
+  "audiences": [
+    "teacher",
+    "student"
+  ],
+  "subjects": [
+    "cross"
+  ],
+  "levels": [
+    "primary",
+    "secondary"
+  ],
+  "usesAi": false,
   "licence": "MIT",
-  "repoUrl": "https://github.com/evoke-AI-lab/365-app-template",
-  "author": "StarlingMind",
-  "screenshots": []
+  "repoUrl": "https://github.com/evoke-AI-lab/365-app-024-notice-studio",
+  "author": "DD365",
+  "screenshots": [
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-024-notice-studio/main/catalogue/preview.webp"
+  ],
+  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-024-notice-studio/main/catalogue/icon.png"
 }
