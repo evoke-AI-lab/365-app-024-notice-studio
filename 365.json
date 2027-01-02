@@ -30,5 +30,43 @@
   "screenshots": [
     "https://raw.githubusercontent.com/evoke-AI-lab/365-app-024-notice-studio/main/catalogue/preview.webp"
   ],
-  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-024-notice-studio/main/catalogue/icon.png"
+  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-024-notice-studio/main/catalogue/icon.png",
+  "guide": {
+    "search": {
+      "zh-HK": [
+        "無障礙",
+        "通告",
+        "閱讀次序",
+        "聆聽",
+        "標題層次",
+        "純文字",
+        "資訊設計"
+      ],
+      "en": [
+        "accessibility",
+        "notices",
+        "reading order",
+        "listening",
+        "heading structure",
+        "plain text",
+        "information design"
+      ]
+    },
+    "classroom": {
+      "zh-HK": "用示例通告，把各個圖文區域按聆聽者需要的次序排列，為每段補上清楚的文字。請一位同伴背向畫面，只聽一次，寫下活動、時間、地點及要做的事。\n\n請聆聽者指出第一個不清楚的地方。調整一處標題或次序，再試聽一次。最後檢查純文字版能否獨立傳達相同資料。",
+      "en": "Use a sample notice. Put its regions in an order that works for a listener and supply clear text for each. Have a partner face away, listen once and write down the event, time, place and action required.\n\nAsk where the first misunderstanding happened. Change one heading or move one section and listen again. Check that the plain text export conveys the same information on its own."
+    },
+    "faq": [
+      {
+        "question": {
+          "zh-HK": "原海報用顏色標出改動，朗讀版應怎樣處理？",
+          "en": "How should a spoken notice convey a change shown only by colour?"
+        },
+        "answer": {
+          "zh-HK": "直接說出改動了甚麼和最新安排，把提示放在相關資料前。請同伴只聽文字覆述一次，檢查有沒有遺漏時間或地點。",
+          "en": "State what changed and give the new arrangement before the relevant details. Ask a listener to repeat it without the poster and check the time and place."
+        }
+      }
+    ]
+  }
 }
